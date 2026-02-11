@@ -11,7 +11,6 @@ namespace lab4
             InitializeComponent();
         }
 
-        // --- BASE CLASS ---
         public class Book
         {
             private string _title;
@@ -36,7 +35,6 @@ namespace lab4
             }
         }
 
-        // --- DERIVED CLASSES ---
         public class Magazine : Book
         {
             private int _issueNumber;
@@ -62,7 +60,7 @@ namespace lab4
 
             public override string GetInfo()
             {
-                // Updated to match the test assertion string exactly
+           
                 return $"{Title} (Ebook, {FileSizeMb}MB)";
             }
         }
@@ -100,7 +98,7 @@ namespace lab4
             }
         }
 
-        // --- FORM LOGIC ---
+   
         private void ProcessBooks(Book[] books)
         {
             listBox1.Items.Clear();

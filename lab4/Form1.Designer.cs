@@ -35,21 +35,22 @@
             // button1
             // 
             button1.BackColor = SystemColors.Control;
-            button1.Location = new Point(54, 244);
+            button1.Dock = DockStyle.Bottom;
+            button1.Location = new Point(0, 417);
             button1.Name = "button1";
-            button1.Size = new Size(328, 62);
+            button1.Size = new Size(800, 33);
             button1.TabIndex = 0;
             button1.Text = "Test";
             button1.UseVisualStyleBackColor = false;
             // 
             // listBox1
             // 
-            listBox1.Dock = DockStyle.Right;
+            listBox1.Dock = DockStyle.Fill;
             listBox1.FormattingEnabled = true;
             listBox1.ItemHeight = 15;
-            listBox1.Location = new Point(439, 0);
+            listBox1.Location = new Point(0, 0);
             listBox1.Name = "listBox1";
-            listBox1.Size = new Size(361, 450);
+            listBox1.Size = new Size(800, 450);
             listBox1.TabIndex = 1;
             // 
             // Form1

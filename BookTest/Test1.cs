@@ -1,7 +1,7 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 using lab4;
-using static lab4.Form1; // This allows the test to "see" Book, Magazine, etc.
+using static lab4.Form1;
 
 namespace BookTest
 {
@@ -11,7 +11,7 @@ namespace BookTest
         [TestMethod]
         public void TestPolymorphism_GetInfo_Method()
         {
-            // Create the array using the nested classes from Form1
+           
             Book[] books = new Book[]
             {
                 new Book { Title = "Generic Book", Author = "John Smith" },
@@ -27,10 +27,29 @@ namespace BookTest
         [TestMethod]
         public void TestInvalidMagazineCreation()
         {
-            // Use ThrowsException to fix error CS0117
             Assert.ThrowsException<ArgumentException>(() =>
             {
                 var magazine = new Magazine { Title = "Invalid", Author = "Jane Doe", IssueNumber = -1 };
+            });
+        }
+        [TestMethod]
+        public void TestInvalidBookCreation_EmptyTitle()
+        {
+            // Use ThrowsException instead of Throws for MSTest compatibility
+            Assert.ThrowsException<ArgumentException>(() =>
+            {
+                _ = new Book { Title = "", Author = "Unknown" };
+            });
+        }
+
+
+        [TestMethod]
+        public void TestInvalidTextBookCreation_EmptySubject()
+        {
+            // Validating that the system correctly rejects empty Subject properties
+            Assert.ThrowsException<ArgumentException>(() =>
+            {
+                _ = new TextBook { Title = "Calculus 101", Subject = "" };
             });
         }
     }
